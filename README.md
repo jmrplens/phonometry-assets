@@ -20,6 +20,10 @@ images/
 
 The documentation site and the READMEs load them from this repository's `main` branch through `raw.githubusercontent.com`. The phonometry repository records which commit of this one its clips were rendered into, in `assets.lock`, and its CI checks that every clip its code expects is present here.
 
+## The clip host
+
+The documentation site serves the clips from the R2 bucket `phonometry-media` at `media.phonometry.dev`, not from this repository, and its deploy stops while a clip it ships answers there at another size. `.github/workflows/sync-clips.yml` keeps the bucket in step: every push to `main` that adds or re-renders a clip uploads it, purges its address from the edge cache and checks that it answers with its new size. A manual run of the workflow uploads every clip. It uses a token that can only write objects of that bucket and one that can only purge the cache of the `phonometry.dev` zone, stored as this repository's secrets.
+
 ## License
 
 MIT, the same as phonometry. See `LICENSE`.
