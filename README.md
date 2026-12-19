@@ -18,11 +18,11 @@ images/
   anim_<name>.gif             GIF edition of the two English variants, for README previews
 ```
 
-The documentation site and the READMEs load them from this repository's `main` branch through `raw.githubusercontent.com`. The phonometry repository records which commit of this one its clips were rendered into, in `assets.lock`, and its CI checks that every clip its code expects is present here.
+The phonometry READMEs and the GitHub edition of its guides load them through `raw.githubusercontent.com`. The phonometry repository records which commit of this one its clips were rendered into, in `assets.lock`, beside the hash each clip is served under, and its CI checks that every clip its code expects is present here.
 
 ## The clip host
 
-The documentation site serves the clips from the R2 bucket `phonometry-media` at `media.phonometry.dev`, not from this repository, and its deploy stops while a clip it ships answers there at another size. `.github/workflows/sync-clips.yml` keeps the bucket in step: every push to `main` that adds or re-renders a clip uploads it, purges its address from the edge cache and checks that it answers with its new size. A manual run of the workflow uploads every clip. It uses a token that can only write objects of that bucket and one that can only purge the cache of the `phonometry.dev` zone, stored as this repository's secrets.
+The documentation site serves the clips from the R2 bucket `phonometry-media` at `media.phonometry.dev`, not from this repository. Nothing here writes to that bucket or needs a Cloudflare secret: the phonometry deploy uploads the clips its `assets.lock` pins, each under a name its bytes give (`anim_<name>.<hash>.webm`, the hash being the start of the clip's git blob id), and never overwrites a key. A push to `main` here, a clip rendered for a pull request that has not merged included, therefore changes nothing the live site plays; the site moves to it when the phonometry commit that locks it is deployed.
 
 ## License
 
