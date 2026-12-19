@@ -18,7 +18,7 @@ images/
   anim_<name>.gif             GIF edition of the two English variants, for README previews
 ```
 
-The phonometry READMEs and the GitHub edition of its guides load them through `raw.githubusercontent.com`. The phonometry repository records which commit of this one its clips were rendered into, in `assets.lock`, beside the hash each clip is served under, and its CI checks that every clip its code expects is present here.
+The phonometry READMEs and the GitHub edition of its guides load them through `raw.githubusercontent.com`. The phonometry repository records which commit of this one its clips were rendered into, in `assets.lock`, and the hash each clip is served under in `site/src/data/clip-names.json`, and its CI checks that every clip its code expects is present here.
 
 ## The clip host
 
